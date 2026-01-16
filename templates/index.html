@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tosha Khana Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>Tosha Khana Data Dashboard</h1>
+
+    <form method="POST">
+        <label for="column">Select column to visualize:</label>
+        <select name="column" id="column" onchange="this.form.submit()">
+            {% for col in columns %}
+            <option value="{{ col }}" {% if col == selected_column %}selected{% endif %}>{{ col }}</option>
+            {% endfor %}
+        </select>
+    </form>
+
+    <div class="chart">
+        {{ chart_html|safe }}
+    </div>
+</body>
+</html>

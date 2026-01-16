@@ -1,0 +1,13 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 40px;
+  background-color: #f4f6fa;
+}
+
+h1 {
+  color: #333;
+}
+
+.chart {
+  margin-top: 30px;
+}
